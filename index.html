@@ -566,6 +566,10 @@
             transition: opacity 0.8s ease-in-out;
         }
         
+        #slideshow1 img:not(.active) {
+            pointer-events: none;
+        }
+
         #slideshow1 img.active {
             opacity: 1;
             position: relative;
@@ -2326,6 +2330,18 @@
 
         .filter-btn:active { transform: scale(0.96); }
 
+        /* Kartice rastu sa tekstom, da se oznake ne odsijeku */
+        .menu-item { height: auto; min-height: 200px; }
+        .menu-item-img { height: auto; min-height: 200px; display: flex; align-items: center; }
+        .menu-item-img img { height: auto; max-height: 240px; }
+        .menu-item-content { overflow: visible; }
+        .menu-item .tag-vegan, .menu-item .tag-spicy { white-space: nowrap; }
+        .menu-item .tag-spicy {
+            background: rgba(255, 98, 0, 0.15);
+            color: #ff8a3d;
+            border-color: rgba(255, 138, 61, 0.35);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .menu-item .tag-new, .menu-item.menu-pop { animation: none; }
             .menu-item::after { display: none; }
@@ -2646,11 +2662,11 @@
                         <div class="menu-item-details">
                             <div class="menu-item-header">
                                 <h3 data-i18n="menu.suanlatang.title">Suan La Tang</h3>
-                                <div class="price" data-i18n="menu.suanlatang.price"></div>
+                                <div class="price" data-i18n="menu.suanlatang.price">560 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.suanlatang.desc">Kisela ljuta supa, damplinzi, tofu, šampinjoni, šargarepa, mladi luk</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                                <p data-i18n="menu.suanlatang.desc">Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
@@ -2661,10 +2677,10 @@
                         <div class="menu-item-details">
                             <div class="menu-item-header">
                                 <h3 data-i18n="menu.guabao.title">Gua Bao</h3>
-                                <div class="price" data-i18n="menu.guabao.price"></div>
+                                <div class="price" data-i18n="menu.guabao.price">940 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.guabao.desc">Bao pecivo na pari, čupana junetina, šargarepa, krastavac, korijander, mladi luk</p>
+                                <p data-i18n="menu.guabao.desc">Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.</p>
                                 <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
                             </div>
                         </div>
@@ -2676,11 +2692,11 @@
                         <div class="menu-item-details">
                             <div class="menu-item-header">
                                 <h3 data-i18n="menu.bibimbap.title">Bibimbap</h3>
-                                <div class="price" data-i18n="menu.bibimbap.price"></div>
+                                <div class="price" data-i18n="menu.bibimbap.price">970 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.bibimbap.desc">Pirinač, mleveno meso, šampinjoni, jaje, šargarepa, krastavac, mladi luk, gochujang sos</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                                <p data-i18n="menu.bibimbap.desc">Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
@@ -2691,11 +2707,11 @@
                         <div class="menu-item-details">
                             <div class="menu-item-header">
                                 <h3 data-i18n="menu.kungpaotofu.title">Kung Pao Tofu</h3>
-                                <div class="price" data-i18n="menu.kungpaotofu.price"></div>
+                                <div class="price" data-i18n="menu.kungpaotofu.price">920 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.kungpaotofu.desc">Tofu, pirinač, praziluk, mladi luk, kikiriki</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                                <p data-i18n="menu.kungpaotofu.desc">Tofu, pirinač, praziluk, mladi luk, kikiriki.</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
@@ -2736,16 +2752,16 @@
 
                     <div class="menu-item fade-in is-new" data-category="salate">
                         <div class="menu-item-img">
-                            <img src="./img/menu-bowl.webp" alt="Vegan Tofu Bowl" loading="lazy" decoding="async">
+                            <img src="./img/menu-bowl.webp" alt="Hutong Tofu Salata" loading="lazy" decoding="async">
                         </div>
                         <div class="menu-item-details">
                             <div class="menu-item-header">
-                                <h3 data-i18n="menu.veganbowl.title">Vegan Tofu Bowl</h3>
-                                <div class="price" data-i18n="menu.veganbowl.price"></div>
+                                <h3 data-i18n="menu.veganbowl.title">Hutong Tofu Salata</h3>
+                                <div class="price" data-i18n="menu.veganbowl.price">650 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.veganbowl.desc">Dimljeni tofu, edamame, grašak, šargarepa, krastavac, soja sos sa susamom</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                                <p data-i18n="menu.veganbowl.desc">Tofu, edamame, pirinač, grašak, krastavac, šargarepa i sos po izboru.</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
                             </div>
                         </div>
                     </div>
@@ -2859,11 +2875,11 @@
                         <div class="menu-item-details">
                             <div class="menu-item-header">
                                 <h3 data-i18n="menu.veganbrownie.title">Vegan Brauni</h3>
-                                <div class="price" data-i18n="menu.veganbrownie.price"></div>
+                                <div class="price" data-i18n="menu.veganbrownie.price">420 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.veganbrownie.desc">Čokoladni brauni bez proizvoda životinjskog porekla, preliv od maline</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                                <p data-i18n="menu.veganbrownie.desc">Tamna čokolada, kakao, veganski protein i preliv od maline.</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
                             </div>
                         </div>
                     </div>
@@ -2936,7 +2952,7 @@
                     <div class="team-member">
                         <img src="./img/pr.webp" alt="Petar Radović" loading="lazy" decoding="async">
                         <h3 data-i18n="team.member1.name">Petar Radović</h3>
-                        <p class="position" data-i18n="team.member1.position">Osnivač</p>
+                        <p class="position" data-i18n="team.member1.position">Osnivač i gastronom</p>
                         <p data-i18n="team.member1.desc">Osnivač restorana, Petar Radović, diplomirani je gastronom sa više od deset godina iskustva u ugostiteljstvu. Radio je u Srbiji, Crnoj Gori i Norveškoj, kao i na kruzeru, gde je stekao iskustvo rada u međunarodnom okruženju i visokim profesionalnim standardima.
 
 Godine 2017. odlazi u Aziju, gde narednih pet godina posvećuje upoznavanju i proučavanju dalekoistočne kuhinje. Četiri godine živi u Kini, gde produbljuje znanje o traditionalnim i modernim jelima i uči kineski jezik, što mu omogućava dublje razumevanje kulture i filozofije hrane. Nakon toga godinu dana provodi u Vijetnamu, istražujući bogatstvo vijetnamske kuhinje i jednostavne, ali savršeno izbalansirane ukuse.
@@ -2945,16 +2961,12 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                     </div>
 
                     <div class="team-member">
-                        <img src="./img/nm.webp" alt="Nikola Majstorović" loading="lazy" decoding="async">
-                        <h3 data-i18n="team.member2.name">Nikola Majstorović</h3>
-                        <p class="position" data-i18n="team.member2.position">Šef kuhinje</p>
-                        <p data-i18n="team.member2.desc">Šef kuhinje Hutong restorana je Nikola Majstorović, dugogodišnji prijatelj i školski kolega osnivača. Još od školskih dana Petar i Nikola dele istu posvećenost gastronomiji i ozbiljan pristup poslu.
+                        <img src="./img/za.webp" alt="Živorad Avramović" loading="lazy" decoding="async">
+                        <h3 data-i18n="team.member2.name">Živorad Avramović</h3>
+                        <p class="position" data-i18n="team.member2.position">Partner i domaćin Hutonga</p>
+                        <p data-i18n="team.member2.desc">Oduvek je bio veliki gurman, zaljubljenik u gastronomiju, putovanja i upoznavanje različitih kultura. Tri godine života u Kini probudile su u njemu posebnu ljubav prema azijskoj kuhinji, dok je tokom dve godine u Americi stekao dragoceno ugostiteljsko iskustvo radeći u restoranima i hotelima.
 
-Nikola ima više od dvadeset godina iskustva u kulinarstvu. Radio je u Srbiji i Crnoj Gori, gde je gradio znanje kroz različite koncepte i kuhinje.
-
-Posebno se ističu njegovo petogodišnje iskustvo u jednom od najpoznatijih proteinskih restorana u Beogradu. Tamo je usavršio pripremu nutritivno izbalansiranih jela, sa fokusom na kvalitetne proteine, precizne mere i čist ukus.
-
-Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti proteinske kuhinje, Hutong danas nudi i autentična dalekoistočna jela i pažljivo osmišljene proteinske obroke.</p>
+Četiri godine rada na kruzerima omogućile su mu da proputuje svet, upozna različite gastronomske tradicije i otkrije bezbroj autentičnih ukusa. Kroz godine rada u ugostiteljstvu naučio je koliko su važni kvalitet namirnica, posvećenost detaljima i zadovoljstvo gosta. Danas kao partner i domaćin Hutonga spaja sva ta iskustva sa svojom ljubavlju prema dobroj hrani.</p>
                     </div>
                 </div>
             </div>
@@ -3542,24 +3554,26 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.kungpao.desc": "Piletina, pirinač, praziluk, mladi luk, kikiriki",
                 "menu.kungpao.price": "920 RSD",
                 "menu.suanlatang.title": "Suan La Tang",
-                "menu.suanlatang.desc": "Kisela ljuta supa, damplinzi, tofu, šampinjoni, šargarepa, mladi luk",
-                "menu.suanlatang.price": "",
+                "menu.suanlatang.desc": "Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.",
+                "menu.suanlatang.price": "560 RSD",
                 "menu.guabao.title": "Gua Bao",
-                "menu.guabao.desc": "Bao pecivo na pari, čupana junetina, šargarepa, krastavac, korijander, mladi luk",
-                "menu.guabao.price": "",
+                "menu.guabao.desc": "Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.",
+                "menu.guabao.price": "940 RSD",
                 "menu.bibimbap.title": "Bibimbap",
-                "menu.bibimbap.desc": "Pirinač, mleveno meso, šampinjoni, jaje, šargarepa, krastavac, mladi luk, gochujang sos",
-                "menu.bibimbap.price": "",
+                "menu.bibimbap.desc": "Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.",
+                "menu.bibimbap.price": "970 RSD",
                 "menu.kungpaotofu.title": "Kung Pao Tofu",
-                "menu.kungpaotofu.desc": "Tofu, pirinač, praziluk, mladi luk, kikiriki",
-                "menu.kungpaotofu.price": "",
-                "menu.veganbowl.title": "Vegan Tofu Bowl",
-                "menu.veganbowl.desc": "Dimljeni tofu, edamame, grašak, šargarepa, krastavac, soja sos sa susamom",
-                "menu.veganbowl.price": "",
+                "menu.kungpaotofu.desc": "Tofu, pirinač, praziluk, mladi luk, kikiriki.",
+                "menu.kungpaotofu.price": "920 RSD",
+                "menu.veganbowl.title": "Hutong Tofu Salata",
+                "menu.veganbowl.desc": "Tofu, edamame, pirinač, grašak, krastavac, šargarepa i sos po izboru.",
+                "menu.veganbowl.price": "650 RSD",
                 "menu.veganbrownie.title": "Vegan Brauni",
-                "menu.veganbrownie.desc": "Čokoladni brauni bez proizvoda životinjskog porekla, preliv od maline",
-                "menu.veganbrownie.price": "",
+                "menu.veganbrownie.desc": "Tamna čokolada, kakao, veganski protein i preliv od maline.",
+                "menu.veganbrownie.price": "420 RSD",
                 "menu.tag.new": "Novo",
+                "menu.tag.vegan": "🌱 Vegansko",
+                "menu.tag.spicy": "🌶 Ljuto",
                 "menu.chaomian.title": "Chao Mian Junetina",
                 "menu.chaomian.desc": "Pšenične nudle, ramstek, paprika, mladi luk",
                 "menu.chaomian.price": "1,180 RSD",
@@ -3608,7 +3622,6 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.forestshakes.title": "Šumsko Voće Šejk",
                 "menu.forestshakes.desc": "Banana, šumsko voće, med, mleko, protein",
                 "menu.forestshakes.price": "440 RSD",
-                "menu.tag.vegan": "Vegan",
                 "menu.edamame.title": "Edamame",
                 "menu.edamame.desc": "Hrskave sojine mahune",
                 "menu.edamame.price": "380 RSD",
@@ -3621,12 +3634,12 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "team.title": "NAŠ TIM",
                 "team.subtitle": "Sajt kuhinje iza svakog jela",
                 "team.member1.name": "Petar Radović",
-                "team.member1.position": "Osnivač",
+                "team.member1.position": "Osnivač i gastronom",
                 "team.member1.desc": "Osnivač restorana, Petar Radović, diplomirani je gastronom sa više od deset godina iskustva u ugostiteljstvu. Radio je u Srbiji, Crnoj Gori i Norveškoj, kao i na kruzeru, gde je stekao iskustvo rada u međunarodnom okruženju i visokim profesionalnim standardima. Godine 2017. odlazi u Aziju, gde narednih pet godina posvećuje upoznavanju i proučavanju dalekoistočne kuhinje. Četiri godine živi u Kini, gde produbljuje znanje o tradicionalnim i modernim jelima i uči kineski jezik, što mu omogućava dublje razumevanje kulture i filozofije hrane. Nakon toga godinu dana provodi u Vijetnamu, istražujući bogatstvo vijetnamske kuhinje i jednostavne, ali savršeno izbalansirane ukuse. Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, sa punim poštovanjem prema namirnicama i tradiciji.",
                 "team.member1.email": "",
-                "team.member2.name": "Nikola Majstorović",
-                "team.member2.position": "Šef kuhinje",
-                "team.member2.desc": "Šef kuhinje Hutong restorana je Nikola Majstorović, dugogodišnji prijatelj i školski kolega osnivača. Još od školskih dana Petar i Nikola dele istu posvećenost gastronomiji i ozbiljan pristup poslu. Nikola ima više od dvadeset godina iskustva u kulinarstvu. Radio je u Srbiji i Crnoj Gori, gde je gradio znanje kroz različite koncepte i kuhinje. Posebno se ističu njegovo petogodišnje iskustvo u jednom od najpoznatijih proteinskih restorana u Beogradu. Tamo je usavršio pripremu nutritivno izbalansiranih jela, sa fokusom na kvalitetne proteine, precizne mere i čist ukus. Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti proteinske kuhinje, Hutong danas nudi i autentična dalekoistočna jela i pažljivo osmišljene proteinske obroke.",
+                "team.member2.name": "Živorad Avramović",
+                "team.member2.position": "Partner i domaćin Hutonga",
+                "team.member2.desc": "Oduvek je bio veliki gurman, zaljubljenik u gastronomiju, putovanja i upoznavanje različitih kultura. Tri godine života u Kini probudile su u njemu posebnu ljubav prema azijskoj kuhinji, dok je tokom dve godine u Americi stekao dragoceno ugostiteljsko iskustvo radeći u restoranima i hotelima. Četiri godine rada na kruzerima omogućile su mu da proputuje svet, upozna različite gastronomske tradicije i otkrije bezbroj autentičnih ukusa. Kroz godine rada u ugostiteljstvu naučio je koliko su važni kvalitet namirnica, posvećenost detaljima i zadovoljstvo gosta. Danas kao partner i domaćin Hutonga spaja sva ta iskustva sa svojom ljubavlju prema dobroj hrani.",
                 "team.member2.email": "",
                 "meaning.title": "ŠTA ZNAČI 'HUTONG'",
                 "meaning.subtitle": "Dublje razumevanje naše identiteta",
@@ -3752,24 +3765,26 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.kungpao.desc": "Chicken, rice, leek, spring onion, peanuts",
                 "menu.kungpao.price": "920 RSD",
                 "menu.suanlatang.title": "Suan La Tang",
-                "menu.suanlatang.desc": "Hot and sour soup, dumplings, tofu, mushrooms, carrot, spring onion",
-                "menu.suanlatang.price": "",
+                "menu.suanlatang.desc": "Tofu, mushrooms, cabbage, carrot and vegan dumplings.",
+                "menu.suanlatang.price": "560 RSD",
                 "menu.guabao.title": "Gua Bao",
-                "menu.guabao.desc": "Steamed bao buns, pulled beef, carrot, cucumber, coriander, spring onion",
-                "menu.guabao.price": "",
+                "menu.guabao.desc": "Steamed buns, pulled beef, hoisin sauce, carrot, cucumber, spring onion.",
+                "menu.guabao.price": "940 RSD",
                 "menu.bibimbap.title": "Bibimbap",
-                "menu.bibimbap.desc": "Rice, minced meat, mushrooms, egg, carrot, cucumber, spring onion, gochujang sauce",
-                "menu.bibimbap.price": "",
+                "menu.bibimbap.desc": "Rice, minced beef, cabbage, mushrooms, carrot, cucumber, egg, gochujang sauce.",
+                "menu.bibimbap.price": "970 RSD",
                 "menu.kungpaotofu.title": "Kung Pao Tofu",
-                "menu.kungpaotofu.desc": "Tofu, rice, leek, spring onion, peanuts",
-                "menu.kungpaotofu.price": "",
-                "menu.veganbowl.title": "Vegan Tofu Bowl",
-                "menu.veganbowl.desc": "Smoked tofu, edamame, peas, carrot, cucumber, soy sauce with sesame",
-                "menu.veganbowl.price": "",
+                "menu.kungpaotofu.desc": "Tofu, rice, leek, spring onion, peanuts.",
+                "menu.kungpaotofu.price": "920 RSD",
+                "menu.veganbowl.title": "Hutong Tofu Salad",
+                "menu.veganbowl.desc": "Tofu, edamame, rice, peas, cucumber, carrot and a sauce of your choice.",
+                "menu.veganbowl.price": "650 RSD",
                 "menu.veganbrownie.title": "Vegan Brownie",
-                "menu.veganbrownie.desc": "Plant-based chocolate brownie with raspberry sauce",
-                "menu.veganbrownie.price": "",
+                "menu.veganbrownie.desc": "Dark chocolate, cocoa, vegan protein and raspberry sauce.",
+                "menu.veganbrownie.price": "420 RSD",
                 "menu.tag.new": "New",
+                "menu.tag.vegan": "🌱 Vegan",
+                "menu.tag.spicy": "🌶 Spicy",
                 "menu.chaomian.title": "Chao Mian Beef",
                 "menu.chaomian.desc": "Wheat noodles, rumpsteak, bell pepper, spring onion",
                 "menu.chaomian.price": "1,180 RSD",
@@ -3824,7 +3839,6 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.chocolateshake.title": "Chocolate Shake",
                 "menu.chocolateshake.desc": "Cocoa, banana, honey, milk, protein",
                 "menu.chocolateshake.price": "420 RSD",
-                "menu.tag.vegan": "Vegan",
                 "menu.edamame.title": "Edamame",
                 "menu.edamame.desc": "Crispy soybeans",
                 "menu.edamame.price": "380 RSD",
@@ -3837,12 +3851,12 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "team.title": "OUR TEAM",
                 "team.subtitle": "The kitchen masters behind every dish",
                 "team.member1.name": "Petar Radović",
-                "team.member1.position": "Founder",
+                "team.member1.position": "Founder and Gastronomist",
                 "team.member1.desc": "The founder of the restaurant, Petar Radović, is a graduate in gastronomy with more than ten years of experience in the hospitality industry. He has worked in Serbia, Montenegro, and Norway, as well as on a cruise ship, where he gained experience in an international environment and high professional standards. In 2017, he moved to Asia, where he spent the next five years exploring and studying Far Eastern cuisine. He lived in China for four years, deepening his knowledge of both traditional and modern dishes while learning the Chinese language, which allowed him to better understand the culture and philosophy of food. After that, he spent a year in Vietnam, exploring the richness of Vietnamese cuisine and its simple yet perfectly balanced flavors. Hutong is the result of that journey and the desire to bring a piece of real Asia to Čačak, with full respect for ingredients and tradition.",
                 "team.member1.email": "",
-                "team.member2.name": "Nikola Majstorović",
-                "team.member2.position": "Head Chef",
-                "team.member2.desc": "The head chef of Hutong restaurant is Nikola Majstorović, a long-time friend and former school colleague of the founder. Since their school days, Petar and Nikola have shared the same dedication to gastronomy and a serious approach to their craft. Nikola has more than twenty years of experience in the culinary field. He has worked in Serbia and Montenegro, building his expertise through various concepts and cuisines. He particularly stands out for his five years of experience in one of the most well-known protein-focused restaurants in Belgrade. There, he perfected the preparation of nutritionally balanced meals, with a focus on high-quality proteins, precise measurements, and clean flavors. Thanks to the combination of Petar's experience from Asia and Nikola's expertise in protein-based cuisine, Hutong today offers both authentic Far Eastern dishes and carefully crafted high-protein meals.",
+                "team.member2.name": "Živorad Avramović",
+                "team.member2.position": "Partner and Host of Hutong",
+                "team.member2.desc": "He has always been a true food lover, passionate about gastronomy, travel and getting to know different cultures. Three years of living in China awakened a special love for Asian cuisine, while two years in America gave him valuable hospitality experience working in restaurants and hotels. Four years of working on cruise ships allowed him to travel the world, discover different culinary traditions and countless authentic flavors. Through his years in hospitality he learned how much quality ingredients, attention to detail and guest satisfaction matter. Today, as partner and host of Hutong, he brings all of that experience together with his love of good food.",
                 "team.member2.email": "",
                 "meaning.title": "WHAT 'HUTONG' MEANS",
                 "meaning.subtitle": "A deeper understanding of our identity",
@@ -4203,7 +4217,10 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
 
             document.querySelectorAll('img:not(.logo-img)').forEach(img => {
                 img.addEventListener('click', (e) => {
-                    lbImg.src = img.src;
+                    // Slideshow: slides are stacked, so always open the one currently shown
+                    const show = img.closest('#slideshow1');
+                    const cur = show ? (show.querySelector('.slide.active') || img) : img;
+                    lbImg.src = cur.currentSrc || cur.src || cur.dataset.src;
                     lightbox.classList.add('visible');
                 });
             });
