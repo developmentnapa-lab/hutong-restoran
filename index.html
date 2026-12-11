@@ -2277,6 +2277,59 @@
             transform: translateX(-50%) translateY(0);
             opacity: 1;
         }
+
+        /* ===== Refresh Dec 2026 ===== */
+        .lang-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .lang-btn:active { transform: scale(0.92); }
+
+        .menu-item .price:empty { display: none; }
+
+        .menu-item .tag-new {
+            background: var(--primary-red);
+            color: var(--white);
+            border-color: rgba(255,255,255,0.2);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: tagGlow 2.6s ease-in-out infinite;
+        }
+        @keyframes tagGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(199, 0, 57, 0); }
+            50% { box-shadow: 0 0 12px 2px rgba(199, 0, 57, 0.45); }
+        }
+
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.06) 50%, transparent 65%);
+            transform: translateX(-100%);
+            pointer-events: none;
+        }
+        .menu-item:hover::after {
+            transform: translateX(100%);
+            transition: transform 0.9s ease;
+        }
+
+        .menu-item.menu-pop {
+            animation: menuPop 0.5s cubic-bezier(.2,.7,.3,1) backwards;
+        }
+        @keyframes menuPop {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .filter-btn:active { transform: scale(0.96); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .menu-item .tag-new, .menu-item.menu-pop { animation: none; }
+            .menu-item::after { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -2586,6 +2639,67 @@
                         </div>
                     </div>
 
+                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-suanlatang.webp" alt="Suan La Tang" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.suanlatang.title">Suan La Tang</h3>
+                                <div class="price" data-i18n="menu.suanlatang.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.suanlatang.desc">Kisela ljuta supa, damplinzi, tofu, šampinjoni, šargarepa, mladi luk</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-guabao.webp" alt="Gua Bao" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.guabao.title">Gua Bao</h3>
+                                <div class="price" data-i18n="menu.guabao.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.guabao.desc">Bao pecivo na pari, čupana junetina, šargarepa, krastavac, korijander, mladi luk</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-bibimbap.webp" alt="Bibimbap" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.bibimbap.title">Bibimbap</h3>
+                                <div class="price" data-i18n="menu.bibimbap.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.bibimbap.desc">Pirinač, mleveno meso, šampinjoni, jaje, šargarepa, krastavac, mladi luk, gochujang sos</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-kungpaotofu.webp" alt="Kung Pao Tofu" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.kungpaotofu.title">Kung Pao Tofu</h3>
+                                <div class="price" data-i18n="menu.kungpaotofu.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.kungpaotofu.desc">Tofu, pirinač, praziluk, mladi luk, kikiriki</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="menu-item fade-in" data-category="salate">
                         <div class="menu-item-img">
                             <img src="./img/15.webp" alt="Edamame" loading="lazy" decoding="async">
@@ -2616,6 +2730,22 @@
                                 <p data-i18n="menu.paihuangguas.desc">Krastavuc, soja sos, pirinčano sirće, beli luk</p>
                                 <div class="tags">
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in is-new" data-category="salate">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-bowl.webp" alt="Vegan Tofu Bowl" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.veganbowl.title">Vegan Tofu Bowl</h3>
+                                <div class="price" data-i18n="menu.veganbowl.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.veganbowl.desc">Dimljeni tofu, edamame, grašak, šargarepa, krastavac, soja sos sa susamom</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
                             </div>
                         </div>
                     </div>
@@ -2718,6 +2848,22 @@
                                 <p data-i18n="menu.proteincake.desc">Kesten pire, malina, protein, čokolada</p>
                                 <div class="tags">
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in is-new" data-category="deserti">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-brownie.webp" alt="Vegan Brauni" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.veganbrownie.title">Vegan Brauni</h3>
+                                <div class="price" data-i18n="menu.veganbrownie.price"></div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.veganbrownie.desc">Čokoladni brauni bez proizvoda životinjskog porekla, preliv od maline</p>
+                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
                             </div>
                         </div>
                     </div>
@@ -3274,15 +3420,13 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                         <div class="map-buttons">
                             <a href="https://maps.app.goo.gl/DiTio6QevVDYAWGi6" 
                                target="_blank" 
-                               class="btn"
-                               data-i18n="mapbuttons.google">
+                               class="btn">
                                 <i class="fas fa-map-marker-alt"></i>
                                 <span data-i18n="mapbuttons.google">Posjetite nas preko Google Maps!</span>
                             </a>
                             <a href="https://wolt.com/sr/srb/cacak/restaurant/hutong?srsltid=AfmBOorRTPHWX_Uk_3ZQBeYGyxgOEzNCqwvBSGYuD5ifhpGUTsOqpy8T" 
                                target="_blank" 
-                               class="btn btn-outline"
-                               data-i18n="mapbuttons.wolt">
+                               class="btn btn-outline">
                                 <i class="fas fa-utensils"></i>
                                 <span data-i18n="mapbuttons.wolt">Naručite naše specijalitete sa Wolt-a!</span>
                             </a>
@@ -3397,6 +3541,25 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.kungpao.title": "Kung Pao Kineska Piletina",
                 "menu.kungpao.desc": "Piletina, pirinač, praziluk, mladi luk, kikiriki",
                 "menu.kungpao.price": "920 RSD",
+                "menu.suanlatang.title": "Suan La Tang",
+                "menu.suanlatang.desc": "Kisela ljuta supa, damplinzi, tofu, šampinjoni, šargarepa, mladi luk",
+                "menu.suanlatang.price": "",
+                "menu.guabao.title": "Gua Bao",
+                "menu.guabao.desc": "Bao pecivo na pari, čupana junetina, šargarepa, krastavac, korijander, mladi luk",
+                "menu.guabao.price": "",
+                "menu.bibimbap.title": "Bibimbap",
+                "menu.bibimbap.desc": "Pirinač, mleveno meso, šampinjoni, jaje, šargarepa, krastavac, mladi luk, gochujang sos",
+                "menu.bibimbap.price": "",
+                "menu.kungpaotofu.title": "Kung Pao Tofu",
+                "menu.kungpaotofu.desc": "Tofu, pirinač, praziluk, mladi luk, kikiriki",
+                "menu.kungpaotofu.price": "",
+                "menu.veganbowl.title": "Vegan Tofu Bowl",
+                "menu.veganbowl.desc": "Dimljeni tofu, edamame, grašak, šargarepa, krastavac, soja sos sa susamom",
+                "menu.veganbowl.price": "",
+                "menu.veganbrownie.title": "Vegan Brauni",
+                "menu.veganbrownie.desc": "Čokoladni brauni bez proizvoda životinjskog porekla, preliv od maline",
+                "menu.veganbrownie.price": "",
+                "menu.tag.new": "Novo",
                 "menu.chaomian.title": "Chao Mian Junetina",
                 "menu.chaomian.desc": "Pšenične nudle, ramstek, paprika, mladi luk",
                 "menu.chaomian.price": "1,180 RSD",
@@ -3588,6 +3751,25 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 "menu.kungpao.title": "Kung Pao Chicken",
                 "menu.kungpao.desc": "Chicken, rice, leek, spring onion, peanuts",
                 "menu.kungpao.price": "920 RSD",
+                "menu.suanlatang.title": "Suan La Tang",
+                "menu.suanlatang.desc": "Hot and sour soup, dumplings, tofu, mushrooms, carrot, spring onion",
+                "menu.suanlatang.price": "",
+                "menu.guabao.title": "Gua Bao",
+                "menu.guabao.desc": "Steamed bao buns, pulled beef, carrot, cucumber, coriander, spring onion",
+                "menu.guabao.price": "",
+                "menu.bibimbap.title": "Bibimbap",
+                "menu.bibimbap.desc": "Rice, minced meat, mushrooms, egg, carrot, cucumber, spring onion, gochujang sauce",
+                "menu.bibimbap.price": "",
+                "menu.kungpaotofu.title": "Kung Pao Tofu",
+                "menu.kungpaotofu.desc": "Tofu, rice, leek, spring onion, peanuts",
+                "menu.kungpaotofu.price": "",
+                "menu.veganbowl.title": "Vegan Tofu Bowl",
+                "menu.veganbowl.desc": "Smoked tofu, edamame, peas, carrot, cucumber, soy sauce with sesame",
+                "menu.veganbowl.price": "",
+                "menu.veganbrownie.title": "Vegan Brownie",
+                "menu.veganbrownie.desc": "Plant-based chocolate brownie with raspberry sauce",
+                "menu.veganbrownie.price": "",
+                "menu.tag.new": "New",
                 "menu.chaomian.title": "Chao Mian Beef",
                 "menu.chaomian.desc": "Wheat noodles, rumpsteak, bell pepper, spring onion",
                 "menu.chaomian.price": "1,180 RSD",
@@ -3829,6 +4011,9 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
         });
 
         function setLanguage(lang, showMessage = true) {
+            if (lang !== 'sr' && lang !== 'en') lang = 'sr';
+            const sameLang = lang === currentLang && document.body.classList.contains(`lang-${lang}`);
+            if (sameLang && showMessage) return;
             currentLang = lang;
             try { localStorage.setItem('hutongLang', lang); } catch(e) {}
 
@@ -3839,6 +4024,8 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
             const elements = document.querySelectorAll('[data-i18n]');
             
             elements.forEach(element => {
+                // Bilingual paragraphs (.sr-text/.en-text) are switched by CSS; rewriting them would drop their line breaks
+                if (element.classList.contains('sr-text') || element.classList.contains('en-text')) return;
                 const key = element.getAttribute('data-i18n');
                 if (translations[lang] && translations[lang][key]) {
                     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
@@ -3902,18 +4089,20 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 }
             });
 
+            let shown = 0;
             items.forEach(item => {
                 const itemCategory = item.getAttribute('data-category');
                 if (category === 'all' || itemCategory === category) {
                     item.style.display = 'flex';
+                    item.classList.remove('menu-pop');
+                    void item.offsetWidth;
+                    item.style.animationDelay = `${Math.min(shown, 8) * 45}ms`;
+                    item.classList.add('visible', 'menu-pop');
+                    shown++;
                 } else {
                     item.style.display = 'none';
                 }
             });
-
-            setTimeout(() => {
-                initializeAnimations();
-            }, 100);
         }
 
         function openMobileMenu() {
@@ -3933,9 +4122,10 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
             if (toast) {
                 toast.textContent = message;
                 toast.classList.add('show');
-                setTimeout(() => {
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => {
                     toast.classList.remove('show');
-                }, 3000);
+                }, 2200);
             }
         }
 
@@ -3958,15 +4148,18 @@ Zahvaljujući spoju Petrovog iskustva iz Azije i Nikolinog znanja iz oblasti pro
                 el.style.willChange = 'opacity, transform';
             });
 
-            setTimeout(() => {
-                const observer = new IntersectionObserver((entries) => {
+            if (!initializeAnimations._observer) {
+                initializeAnimations._observer = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('visible');
+                            initializeAnimations._observer.unobserve(entry.target);
                         }
                     });
                 }, { threshold: 0.1 });
-
+            }
+            const observer = initializeAnimations._observer;
+            setTimeout(() => {
                 document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
                     observer.observe(el);
                 });
