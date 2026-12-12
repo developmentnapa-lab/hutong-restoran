@@ -19,7 +19,7 @@
     <meta name="twitter:title" content="Hutong Restoran Čačak"/>
     <meta name="twitter:description" content="Autentični ukusi Azije u Srbiji."/>
     <meta name="twitter:image" content="https://hutongrestoran.com/img/og-hutong.jpg"/>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","@id":"https://hutongrestoran.com/#restoran","name":"Hutong Restoran","description":"Azijski fusion restoran u Čačku: kineska, japanska i vijetnamska kuhinja, ručno pravljeni dumplinzi, Chao Mian nudle, Kung Pao piletina, Pho Bo supa i proteinski obroci.","url":"https://hutongrestoran.com/","image":"https://hutongrestoran.com/img/og-hutong.jpg","logo":"https://hutongrestoran.com/icon-512.png","telephone":"+381629297773","email":"hutong.cacak@gmail.com","servesCuisine":["Kineska","Japanska","Vijetnamska","Azijska"],"hasMenu":"https://hutongrestoran.com/#jelovnik","address":{"@type":"PostalAddress","streetAddress":"Bate Jankovića 21","addressLocality":"Čačak","postalCode":"32000","addressCountry":"RS"},"hasMap":"https://maps.app.goo.gl/DiTio6QevVDYAWGi6","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"13:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/hutong.asia","https://www.facebook.com/share/1bbYS756iY/","https://www.tiktok.com/@hutong.asia"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","@id":"https://hutongrestoran.com/#restoran","name":"Hutong Restoran","description":"Azijski fusion restoran u Čačku: kineska, japanska i vijetnamska kuhinja, ručno pravljeni dumplinzi, Chao Mian nudle, Kung Pao piletina, Pho Bo supa i proteinski obroci.","url":"https://hutongrestoran.com/","image":"https://hutongrestoran.com/img/og-hutong.jpg","logo":"https://hutongrestoran.com/icon-512.png","telephone":"+381629297773","email":"hutong.cacak@gmail.com","servesCuisine":["Kineska","Japanska","Vijetnamska","Azijska"],"hasMenu":"https://hutongrestoran.com/#jelovnik","address":{"@type":"PostalAddress","streetAddress":"Bate Jankovića 21","addressLocality":"Čačak","postalCode":"32000","addressCountry":"RS"},"hasMap":"https://maps.app.goo.gl/DiTio6QevVDYAWGi6","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"13:00","closes":"22:00"}],"sameAs":["https://www.instagram.com/hutong.asia","https://www.facebook.com/share/1bbYS756iY/","https://www.tiktok.com/@hutong.asia"]}</script>
     
     <title data-i18n="title">Hutong Restoran Čačak | Autentična Dalekoistočna Kuhinja</title>
     <meta name="description" content="Hutong Restoran Čačak — autentična kineska, japanska i vijetnamska kuhinja u Bate Jankovića 21. Dumplinzi, Pad Thai, Pho Bo, proteinski obroci. Pon–Sub 13–21h.">
@@ -154,7 +154,7 @@
             padding: 4rem 0 3rem;
             position: relative;
             display: none;
-            animation: fadeIn 0.6s ease;
+            animation: pageIn 0.55s cubic-bezier(.2,.7,.2,1);
         }
 
         .section.active {
@@ -2346,6 +2346,63 @@
             .menu-item .tag-new, .menu-item.menu-pop { animation: none; }
             .menu-item::after { display: none; }
         }
+        /* Prelaz izmedju stranica */
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+            to { opacity: 1; transform: none; filter: none; }
+        }
+        .page-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px; width: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-red), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 2000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .page-progress.run { animation: pageProgress 0.6s ease-out; }
+        @keyframes pageProgress {
+            0% { transform: scaleX(0); opacity: 1; }
+            70% { transform: scaleX(1); opacity: 1; }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+
+        /* Otvoreno / Zatvoreno */
+        .open-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 10px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+        }
+        .open-status:empty { display: none; }
+        .open-status::before {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .open-status.is-open { color: #3ddc84; border-color: rgba(61,220,132,0.35); }
+        .open-status.is-open::before { animation: statusPulse 2s ease-in-out infinite; }
+        .open-status.is-closed { color: #ff6b6b; border-color: rgba(255,107,107,0.35); }
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0.6); }
+            50% { box-shadow: 0 0 0 5px rgba(61,220,132,0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .section { animation: none; }
+            .page-progress { display: none; }
+            .open-status.is-open::before { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -2462,16 +2519,19 @@
 
                 <div class="menu-filters fade-in">
                     <button class="filter-btn active" data-filter="all" data-i18n="menu.filter.all">Sve</button>
-                    <button class="filter-btn" data-filter="azijska-hrana" data-i18n="menu.filter.asian">Azijska hrana</button>
+                    <button class="filter-btn" data-filter="preporuka" data-i18n="menu.filter.picks">Hutong preporuka</button>
+                    <button class="filter-btn" data-filter="wok" data-i18n="menu.filter.wok">Wok jela</button>
+                    <button class="filter-btn" data-filter="topli-zalogaji" data-i18n="menu.filter.hotbites">Topli zalogaji</button>
                     <button class="filter-btn" data-filter="salate" data-i18n="menu.filter.salads">Salate</button>
-                    <button class="filter-btn" data-filter="proteinski-fokus" data-i18n="menu.filter.protein">Proteinski fokus</button>
-                    <button class="filter-btn" data-filter="deserti" data-i18n="menu.filter.desserts">Deserti</button>
+                    <button class="filter-btn" data-filter="supe" data-i18n="menu.filter.soups">Obrok supe</button>
+                    <button class="filter-btn" data-filter="izbor-sefa" data-i18n="menu.filter.chef">Izbor šefa</button>
+                    <button class="filter-btn" data-filter="deserti" data-i18n="menu.filter.desserts">Deserti (proteinski)</button>
                     <button class="filter-btn" data-filter="sejkovi" data-i18n="menu.filter.shakes">Proteinski šejkovi</button>
                 </div>
 
                 <div class="menu-grid">
                     <!-- Menu items -->
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
+                    <div class="menu-item fade-in" data-category="preporuka">
                         <div class="menu-item-img">
                             <img src="./img/2.webp" alt="Damplinzi Vege" loading="lazy" decoding="async">
                         </div>
@@ -2481,13 +2541,29 @@
                                 <div class="price" data-i18n="menu.dumplings.vege.price">540 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.dumplings.vege.desc">Kineski vegetarijanski damplinzi</p>
+                                <p data-i18n="menu.dumplings.vege.desc">Kineski veganski damplinzi sa povrćem.</p>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="preporuka">
+                        <div class="menu-item-img">
+                            <img src="./img/2.webp" alt="Damplinzi – Plodovi Mora" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.dumplings.seafood.title">Damplinzi – Plodovi Mora</h3>
+                                <div class="price" data-i18n="menu.dumplings.seafood.price">680 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.dumplings.seafood.desc">Kineski damplinzi sa skušom i kozicama.</p>
                                 <div class="tags"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
+                    <div class="menu-item fade-in" data-category="preporuka">
                         <div class="menu-item-img">
                             <img src="./img/2.webp" alt="Damplinzi Svinjski" loading="lazy" decoding="async">
                         </div>
@@ -2497,13 +2573,13 @@
                                 <div class="price" data-i18n="menu.dumplings.pork.price">630 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.dumplings.pork.desc">Kineski svinjski damplinzi</p>
+                                <p data-i18n="menu.dumplings.pork.desc">Kineski damplinzi sa svinjetinom.</p>
                                 <div class="tags"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
+                    <div class="menu-item fade-in" data-category="preporuka">
                         <div class="menu-item-img">
                             <img src="./img/2.webp" alt="Damplinzi Juneći" loading="lazy" decoding="async">
                         </div>
@@ -2513,13 +2589,13 @@
                                 <div class="price" data-i18n="menu.dumplings.beef.price">700 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.dumplings.beef.desc">Kineski juneći damplinzi</p>
+                                <p data-i18n="menu.dumplings.beef.desc">Kineski damplinzi sa junetinom.</p>
                                 <div class="tags"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
+                    <div class="menu-item fade-in" data-category="wok">
                         <div class="menu-item-img">
                             <img src="./img/4.webp" alt="Kung Pao Kineska Piletina" loading="lazy" decoding="async">
                         </div>
@@ -2529,178 +2605,13 @@
                                 <div class="price" data-i18n="menu.kungpao.price">920 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.kungpao.desc">Piletina, pirinač, praziluk, mladi luk, kikiriki</p>
-                                <div class="tags">  
-                                </div>
+                                <p data-i18n="menu.kungpao.desc">Piletina, pirinač, praziluk, mladi luk, kikiriki.</p>
+                                <div class="tags"><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/3.webp" alt="Chao Mian Junetina" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.chaomian.title">Chao Mian Junetina</h3>
-                                <div class="price" data-i18n="menu.chaomian.price">1,180 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.chaomian.desc">Pšenične nudle, ramstek, paprika, mladi luk</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/102.webp" alt="Pad Thai Vegan" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.padthai.vegan.title">Pad Thai Tajlandske Nudle Veganski</h3>
-                                <div class="price" data-i18n="menu.padthai.vegan.price">840 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.padthai.vegan.desc">Pirinčane nudle, kikiriki, klice, mladi luk, tofu</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/9.webp" alt="Pad Thai Vegetarian" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.padthai.vegetarian.title">Pad Thai Tajlandske Nudle Vegeterijanski</h3>
-                                <div class="price" data-i18n="menu.padthai.vegetarian.price">1,160 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.padthai.vegetarian.desc">Pirinčane nudle, kikiriki, klice, mladi luk, jaje, kozice</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/13.webp" alt="Pad Thai Chicken" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.padthai.chicken.title">Pad Thai Tajlandske Nudle S Piletinom</h3>
-                                <div class="price" data-i18n="menu.padthai.chicken.price">970 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.padthai.chicken.desc">Pirinčane nudle, kikiriki, klice, mladi luk, piletina</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/17.webp" alt="Bahn Mi Sendivič" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.bahnmi.title">Bahn Mi Sendivič</h3>
-                                <div class="price" data-i18n="menu.bahnmi.price">810 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.bahnmi.desc">Hrskavi baget, svinjski pauflek, šargarepa, krastavac, korijander</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/6.webp" alt="Pho Bo Vijetnamska Supa" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.phobo1.title">Pho Bo Vijetnamska Supa</h3>
-                                <div class="price" data-i18n="menu.phobo1.price">850 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.phobo1.desc">Cepkana junetina / pulled beef Pirinčane nudle, crni luk, začinsko bilje, klice, korijander </p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/7.webp" alt="Pho Bo Vijetnamska Supa" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.phobo2.title">Pho Bo Vijetnamska Supa</h3>
-                                <div class="price" data-i18n="menu.phobo2.price">1,150 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.phobo2.desc">Ramstek / rumpsteak Pirinčane nudle, crni luk, začinsko bilje, klice, korijander</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/menu-suanlatang.webp" alt="Suan La Tang" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.suanlatang.title">Suan La Tang</h3>
-                                <div class="price" data-i18n="menu.suanlatang.price">560 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.suanlatang.desc">Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/menu-guabao.webp" alt="Gua Bao" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.guabao.title">Gua Bao</h3>
-                                <div class="price" data-i18n="menu.guabao.price">940 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.guabao.desc">Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
-                        <div class="menu-item-img">
-                            <img src="./img/menu-bibimbap.webp" alt="Bibimbap" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.bibimbap.title">Bibimbap</h3>
-                                <div class="price" data-i18n="menu.bibimbap.price">970 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.bibimbap.desc">Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="menu-item fade-in is-new" data-category="azijska-hrana">
+                    <div class="menu-item fade-in" data-category="wok">
                         <div class="menu-item-img">
                             <img src="./img/menu-kungpaotofu.webp" alt="Kung Pao Tofu" loading="lazy" decoding="async">
                         </div>
@@ -2711,7 +2622,183 @@
                             </div>
                             <div class="menu-item-content">
                                 <p data-i18n="menu.kungpaotofu.desc">Tofu, pirinač, praziluk, mladi luk, kikiriki.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/3.webp" alt="Chao Mian – kineske pržene nudle" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.chaomian.title">Chao Mian – kineske pržene nudle</h3>
+                                <div class="price" data-i18n="menu.chaomian.price">1.180 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.chaomian.desc">Pšenične nudle, ramstek, paprika, mladi luk.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-chaofan.webp" alt="Chao Fan – Svinjski" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.chaofan.pork.title">Chao Fan – Svinjski</h3>
+                                <div class="price" data-i18n="menu.chaofan.pork.price">640 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.chaofan.pork.desc">Kineski prženi pirinač, jaje, grašak, šargarepa, mladi luk i slanina.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-placeholder.webp" alt="Chao Fan – Vegetarijanski" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.chaofan.veg.title">Chao Fan – Vegetarijanski</h3>
+                                <div class="price" data-i18n="menu.chaofan.veg.price">640 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.chaofan.veg.desc">Kineski prženi pirinač, jaje, grašak, šargarepa, mladi luk i pečurke.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/13.webp" alt="Pad Thai – Piletina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.padthai.chicken.title">Pad Thai – Piletina</h3>
+                                <div class="price" data-i18n="menu.padthai.chicken.price">970 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.padthai.chicken.desc">Pirinčane nudle, piletina, kikiriki, klice, mladi luk.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/102.webp" alt="Pad Thai – Veganski" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.padthai.vegan.title">Pad Thai – Veganski</h3>
+                                <div class="price" data-i18n="menu.padthai.vegan.price">840 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.padthai.vegan.desc">Pirinčane nudle, tofu, kikiriki, klice, mladi luk.</p>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/9.webp" alt="Pad Thai – Vegetarijanski" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.padthai.vegetarian.title">Pad Thai – Vegetarijanski</h3>
+                                <div class="price" data-i18n="menu.padthai.vegetarian.price">1.160 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.padthai.vegetarian.desc">Pirinčane nudle, kozice, jaje, kikiriki, klice, mladi luk.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="wok">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-bibimbap.webp" alt="Bibimbap – korejska činija sa pirinčem" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.bibimbap.title">Bibimbap – korejska činija sa pirinčem</h3>
+                                <div class="price" data-i18n="menu.bibimbap.price">970 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.bibimbap.desc">Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.</p>
+                                <div class="tags"><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="topli-zalogaji">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-guabaopork.webp" alt="Gua Bao – Svinjski Pauflek" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.guabao.pork.title">Gua Bao – Svinjski Pauflek</h3>
+                                <div class="price" data-i18n="menu.guabao.pork.price">940 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.guabao.pork.desc">Zemičke kuvane na pari, marinirani svinjski pauflek, šargarepa, krastavac, mladi luk.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="topli-zalogaji">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-guabao.webp" alt="Gua Bao – Cepkana Junetina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.guabao.title">Gua Bao – Cepkana Junetina</h3>
+                                <div class="price" data-i18n="menu.guabao.price">940 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.guabao.desc">Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="topli-zalogaji">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-mayak.webp" alt="Korejska Mayak Jaja" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.mayak.title">Korejska Mayak Jaja</h3>
+                                <div class="price" data-i18n="menu.mayak.price">390 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.mayak.desc">Marinirana jaja, pirinač, susam i ljuta paprika.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="topli-zalogaji">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-hunan.webp" alt="Hunan Svinjetina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.hunan.title">Hunan Svinjetina</h3>
+                                <div class="price" data-i18n="menu.hunan.price">480 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.hunan.desc">Svinjski pauflek, pirinač, paprika, beli luk, čili i Lao Gan Ma.</p>
+                                <div class="tags"><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
@@ -2726,9 +2813,8 @@
                                 <div class="price" data-i18n="menu.edamame.price">380 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.edamame.desc">Hrskave sojine mahune</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.edamame.desc">Sojine mahune sa soja sosom i susamovim uljem.</p>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
                             </div>
                         </div>
                     </div>
@@ -2743,14 +2829,61 @@
                                 <div class="price" data-i18n="menu.paihuangguas.price">350 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.paihuangguas.desc">Krastavuc, soja sos, pirinčano sirće, beli luk</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.paihuangguas.desc">Kineska salata od krastavca sa soja sosom, pirinčanim sirćetom, belim lukom, susamom i čili uljem.</p>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in is-new" data-category="salate">
+                    <div class="menu-item fade-in" data-category="supe">
+                        <div class="menu-item-img">
+                            <img src="./img/6.webp" alt="Pho Bo – Cepkana Junetina" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.phobo1.title">Pho Bo – Cepkana Junetina</h3>
+                                <div class="price" data-i18n="menu.phobo1.price">850 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.phobo1.desc">Vijetnamska supa sa cepkanom junetinom, pšeničnim nudlama, crvenim i mladim lukom, klicama, hoisinom i srirachom.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="supe">
+                        <div class="menu-item-img">
+                            <img src="./img/7.webp" alt="Pho Bo – Ramstek" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.phobo2.title">Pho Bo – Ramstek</h3>
+                                <div class="price" data-i18n="menu.phobo2.price">1.150 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.phobo2.desc">Vijetnamska supa sa tanko sečenim ramstekom, pšeničnim nudlama, crvenim i mladim lukom, klicama, hoisinom i srirachom.</p>
+                                <div class="tags"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="supe">
+                        <div class="menu-item-img">
+                            <img src="./img/menu-suanlatang.webp" alt="Suan La Tang – kineska kiselo-ljuta supa" loading="lazy" decoding="async">
+                        </div>
+                        <div class="menu-item-details">
+                            <div class="menu-item-header">
+                                <h3 data-i18n="menu.suanlatang.title">Suan La Tang – kineska kiselo-ljuta supa</h3>
+                                <div class="price" data-i18n="menu.suanlatang.price">560 RSD</div>
+                            </div>
+                            <div class="menu-item-content">
+                                <p data-i18n="menu.suanlatang.desc">Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.</p>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span><span class="tag tag-spicy" data-i18n="menu.tag.spicy">🌶 Ljuto</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item fade-in" data-category="izbor-sefa">
                         <div class="menu-item-img">
                             <img src="./img/menu-bowl.webp" alt="Hutong Tofu Salata" loading="lazy" decoding="async">
                         </div>
@@ -2761,75 +2894,39 @@
                             </div>
                             <div class="menu-item-content">
                                 <p data-i18n="menu.veganbowl.desc">Tofu, edamame, pirinač, grašak, krastavac, šargarepa i sos po izboru.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="proteinski-fokus">
+                    <div class="menu-item fade-in" data-category="izbor-sefa">
                         <div class="menu-item-img">
-                            <img src="./img/10.webp" alt="Hutong Burger Single" loading="lazy" decoding="async">
+                            <img src="./img/18.webp" alt="Ramstek Sa Sosom Od Pečuraka" loading="lazy" decoding="async">
                         </div>
                         <div class="menu-item-details">
                             <div class="menu-item-header">
-                                <h3 data-i18n="menu.hutongburger.single.title">Hutong Burger Single</h3>
-                                <div class="price" data-i18n="menu.hutongburger.single.price">800 RSD</div>
+                                <h3 data-i18n="menu.steak.title">Ramstek Sa Sosom Od Pečuraka</h3>
+                                <div class="price" data-i18n="menu.steak.price">1.580 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.hutongburger.single.desc">Junetina, lepinja, mocarela, ajzberg, crveni luk, senf</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.steak.desc">Ramstek, pirinač i sos od pečuraka.</p>
+                                <div class="tags"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in" data-category="proteinski-fokus">
+                    <div class="menu-item fade-in" data-category="izbor-sefa">
                         <div class="menu-item-img">
-                            <img src="./img/14.webp" alt="Hutong Burger Double" loading="lazy" decoding="async">
+                            <img src="./img/192.webp" alt="Pileći File" loading="lazy" decoding="async">
                         </div>
                         <div class="menu-item-details">
                             <div class="menu-item-header">
-                                <h3 data-i18n="menu.hutongburger.double.title">Hutong Burger Double</h3>
-                                <div class="price" data-i18n="menu.hutongburger.double.price">1,120 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.hutongburger.double.desc">Junetina, lepinja, mocarela, ajzberg, crveni luk, senf</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="proteinski-fokus">
-                        <div class="menu-item-img">
-                            <img src="./img/18.webp" alt="Ramstek sa sosom" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.steak.title">Ramstek Sa Sosom Od Pečurka I Batatom</h3>
-                                <div class="price" data-i18n="menu.steak.price">1,350 RSD</div>
-                            </div>
-                            <div class="menu-item-content">
-                                <p data-i18n="menu.steak.desc">Ramstek, batat, pečurke</p>
-                                <div class="tags">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="menu-item fade-in" data-category="proteinski-fokus">
-                        <div class="menu-item-img">
-                            <img src="./img/192.webp" alt="Pileci file" loading="lazy" decoding="async">
-                        </div>
-                        <div class="menu-item-details">
-                            <div class="menu-item-header">
-                                <h3 data-i18n="menu.chickenfilet.title">Pileci File</h3>
+                                <h3 data-i18n="menu.chickenfilet.title">Pileći File</h3>
                                 <div class="price" data-i18n="menu.chickenfilet.price">730 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.chickenfilet.desc">Pileći file, pirinač, pečurke</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.chickenfilet.desc">Pileći file, pirinač i pečurke.</p>
+                                <div class="tags"></div>
                             </div>
                         </div>
                     </div>
@@ -2844,9 +2941,8 @@
                                 <div class="price" data-i18n="menu.proteinpancakes.price">640 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.proteinpancakes.desc">Ovseno i kokos brašno, jaje, protein, čokolada, pomorandža, med</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.proteinpancakes.desc">Ovseno i kokosovo brašno, jaje, protein, čokolada, pomorandža i med.</p>
+                                <div class="tags"></div>
                             </div>
                         </div>
                     </div>
@@ -2861,25 +2957,24 @@
                                 <div class="price" data-i18n="menu.proteincake.price">470 RSD</div>
                             </div>
                             <div class="menu-item-content">
-                                <p data-i18n="menu.proteincake.desc">Kesten pire, malina, protein, čokolada</p>
-                                <div class="tags">
-                                </div>
+                                <p data-i18n="menu.proteincake.desc">Kesten pire, malina, protein i čokolada.</p>
+                                <div class="tags"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="menu-item fade-in is-new" data-category="deserti">
+                    <div class="menu-item fade-in" data-category="deserti">
                         <div class="menu-item-img">
-                            <img src="./img/menu-brownie.webp" alt="Vegan Brauni" loading="lazy" decoding="async">
+                            <img src="./img/menu-brownie.webp" alt="Vegan Brownie" loading="lazy" decoding="async">
                         </div>
                         <div class="menu-item-details">
                             <div class="menu-item-header">
-                                <h3 data-i18n="menu.veganbrownie.title">Vegan Brauni</h3>
+                                <h3 data-i18n="menu.veganbrownie.title">Vegan Brownie</h3>
                                 <div class="price" data-i18n="menu.veganbrownie.price">420 RSD</div>
                             </div>
                             <div class="menu-item-content">
                                 <p data-i18n="menu.veganbrownie.desc">Tamna čokolada, kakao, veganski protein i preliv od maline.</p>
-                                <div class="tags"><span class="tag tag-new" data-i18n="menu.tag.new">Novo</span><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
+                                <div class="tags"><span class="tag tag-vegan" data-i18n="menu.tag.vegan">🌱 Vegansko</span></div>
                             </div>
                         </div>
                     </div>
@@ -2917,7 +3012,8 @@
                             </div>
                         </div>
                     </div>
-                             <div class="menu-item fade-in" data-category="sejkovi">
+
+                    <div class="menu-item fade-in" data-category="sejkovi">
                         <div class="menu-item-img">
                             <img src="./img/12.webp" alt="Hutong Šejk" loading="lazy" decoding="async">
                         </div>
@@ -3407,9 +3503,10 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                             </div>
                             <div class="contact-text">
                                 <h4 data-i18n="contact.hours">Radno Vreme</h4>
+                                <span class="open-status" data-open-status></span>
                                 <ul class="hours-list">
-                                    <li><strong data-i18n="contact.hours.weekdays">Pon - Pet</strong> <span data-i18n="contact.hours.weekdays.value">13:00 - 21:00</span></li> 
-                                    <li><strong data-i18n="contact.hours.saturday">Subota</strong> <span data-i18n="contact.hours.saturday.value">13:00 - 21:00</span></li>
+                                    <li><strong data-i18n="contact.hours.weekdays">Pon - Pet</strong> <span data-i18n="contact.hours.weekdays.value">13:00 - 22:00</span></li> 
+                                    <li><strong data-i18n="contact.hours.saturday">Subota</strong> <span data-i18n="contact.hours.saturday.value">13:00 - 22:00</span></li>
                                     <li><strong data-i18n="contact.hours.sunday">Nedelja</strong> <span data-i18n="contact.hours.sunday.value">Ne radimo</span></li>
                                 </ul>
                             </div>
@@ -3482,7 +3579,8 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                         <li><a href="tel:+381629297773"><i class="fas fa-phone"></i> <span data-i18n="contact.phone.value">+381 62 9297773</span></a></li>
                         <li><a href="mailto:hutong.cacak@gmail.com"><i class="fas fa-envelope"></i> <span data-i18n="contact.email.value">hutong.cacak@gmail.com</span></a></li>
                         <li><a href="#"><i class="fas fa-map-marker-alt"></i> Bate Jankovića 21, Čačak 32000, Serbia </a></li>
-                        <li><a href="#"><i class="fas fa-clock"></i> Pon-Sub: 13h-21h</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Pon-Sub: 13h-22h</a></li>
+                        <li><span class="open-status" data-open-status></span></li>
                     </ul>
                 </div>
             
@@ -3513,7 +3611,6 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
         const translations = {
             sr: {
                 "title": "Hutong Restoran Čačak | Autentična Dalekoistočna Kuhinja",
-                "menu.description": "Hutong Restoran - autentična kineska, japanska i vijetnamska kuhinja u Čačku.",
                 "nav.home": "Početna",
                 "nav.menu": "Jelovnik",
                 "nav.about": "Ko Smo Mi",
@@ -3531,88 +3628,106 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "menu.title": "JELOVNIK",
                 "menu.subtitle": "Autentična dalekoistočna kuhinja",
                 "menu.filter.all": "Sve",
-                "menu.filter.asian": "Azijska hrana",
+                "menu.filter.picks": "Hutong preporuka",
+                "menu.filter.wok": "Wok jela",
+                "menu.filter.hotbites": "Topli zalogaji",
                 "menu.filter.salads": "Salate",
-                "menu.filter.protein": "Proteinski fokus",
-                "menu.filter.desserts": "Deserti",
+                "menu.filter.soups": "Obrok supe",
+                "menu.filter.chef": "Izbor šefa",
+                "menu.filter.desserts": "Deserti (proteinski)",
+                "menu.dumplings.vege.title": "Damplinzi Vege",
+                "menu.dumplings.vege.desc": "Kineski veganski damplinzi sa povrćem.",
+                "menu.dumplings.vege.price": "540 RSD",
+                "menu.dumplings.seafood.title": "Damplinzi – Plodovi Mora",
+                "menu.dumplings.seafood.desc": "Kineski damplinzi sa skušom i kozicama.",
+                "menu.dumplings.seafood.price": "680 RSD",
+                "menu.dumplings.pork.title": "Damplinzi Svinjski",
+                "menu.dumplings.pork.desc": "Kineski damplinzi sa svinjetinom.",
+                "menu.dumplings.pork.price": "630 RSD",
+                "menu.dumplings.beef.title": "Damplinzi Juneći",
+                "menu.dumplings.beef.desc": "Kineski damplinzi sa junetinom.",
+                "menu.dumplings.beef.price": "700 RSD",
+                "menu.kungpao.title": "Kung Pao Kineska Piletina",
+                "menu.kungpao.desc": "Piletina, pirinač, praziluk, mladi luk, kikiriki.",
+                "menu.kungpao.price": "920 RSD",
+                "menu.kungpaotofu.title": "Kung Pao Tofu",
+                "menu.kungpaotofu.desc": "Tofu, pirinač, praziluk, mladi luk, kikiriki.",
+                "menu.kungpaotofu.price": "920 RSD",
+                "menu.chaomian.title": "Chao Mian – kineske pržene nudle",
+                "menu.chaomian.desc": "Pšenične nudle, ramstek, paprika, mladi luk.",
+                "menu.chaomian.price": "1.180 RSD",
+                "menu.chaofan.pork.title": "Chao Fan – Svinjski",
+                "menu.chaofan.pork.desc": "Kineski prženi pirinač, jaje, grašak, šargarepa, mladi luk i slanina.",
+                "menu.chaofan.pork.price": "640 RSD",
+                "menu.chaofan.veg.title": "Chao Fan – Vegetarijanski",
+                "menu.chaofan.veg.desc": "Kineski prženi pirinač, jaje, grašak, šargarepa, mladi luk i pečurke.",
+                "menu.chaofan.veg.price": "640 RSD",
+                "menu.padthai.chicken.title": "Pad Thai – Piletina",
+                "menu.padthai.chicken.desc": "Pirinčane nudle, piletina, kikiriki, klice, mladi luk.",
+                "menu.padthai.chicken.price": "970 RSD",
+                "menu.padthai.vegan.title": "Pad Thai – Veganski",
+                "menu.padthai.vegan.desc": "Pirinčane nudle, tofu, kikiriki, klice, mladi luk.",
+                "menu.padthai.vegan.price": "840 RSD",
+                "menu.padthai.vegetarian.title": "Pad Thai – Vegetarijanski",
+                "menu.padthai.vegetarian.desc": "Pirinčane nudle, kozice, jaje, kikiriki, klice, mladi luk.",
+                "menu.padthai.vegetarian.price": "1.160 RSD",
+                "menu.bibimbap.title": "Bibimbap – korejska činija sa pirinčem",
+                "menu.bibimbap.desc": "Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.",
+                "menu.bibimbap.price": "970 RSD",
+                "menu.guabao.pork.title": "Gua Bao – Svinjski Pauflek",
+                "menu.guabao.pork.desc": "Zemičke kuvane na pari, marinirani svinjski pauflek, šargarepa, krastavac, mladi luk.",
+                "menu.guabao.pork.price": "940 RSD",
+                "menu.guabao.title": "Gua Bao – Cepkana Junetina",
+                "menu.guabao.desc": "Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.",
+                "menu.guabao.price": "940 RSD",
+                "menu.mayak.title": "Korejska Mayak Jaja",
+                "menu.mayak.desc": "Marinirana jaja, pirinač, susam i ljuta paprika.",
+                "menu.mayak.price": "390 RSD",
+                "menu.hunan.title": "Hunan Svinjetina",
+                "menu.hunan.desc": "Svinjski pauflek, pirinač, paprika, beli luk, čili i Lao Gan Ma.",
+                "menu.hunan.price": "480 RSD",
+                "menu.edamame.title": "Edamame",
+                "menu.edamame.desc": "Sojine mahune sa soja sosom i susamovim uljem.",
+                "menu.edamame.price": "380 RSD",
+                "menu.paihuangguas.title": "Pai Huang Gua",
+                "menu.paihuangguas.desc": "Kineska salata od krastavca sa soja sosom, pirinčanim sirćetom, belim lukom, susamom i čili uljem.",
+                "menu.paihuangguas.price": "350 RSD",
+                "menu.phobo1.title": "Pho Bo – Cepkana Junetina",
+                "menu.phobo1.desc": "Vijetnamska supa sa cepkanom junetinom, pšeničnim nudlama, crvenim i mladim lukom, klicama, hoisinom i srirachom.",
+                "menu.phobo1.price": "850 RSD",
+                "menu.phobo2.title": "Pho Bo – Ramstek",
+                "menu.phobo2.desc": "Vijetnamska supa sa tanko sečenim ramstekom, pšeničnim nudlama, crvenim i mladim lukom, klicama, hoisinom i srirachom.",
+                "menu.phobo2.price": "1.150 RSD",
+                "menu.suanlatang.title": "Suan La Tang – kineska kiselo-ljuta supa",
+                "menu.suanlatang.desc": "Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.",
+                "menu.suanlatang.price": "560 RSD",
+                "menu.veganbowl.title": "Hutong Tofu Salata",
+                "menu.veganbowl.desc": "Tofu, edamame, pirinač, grašak, krastavac, šargarepa i sos po izboru.",
+                "menu.veganbowl.price": "650 RSD",
+                "menu.steak.title": "Ramstek Sa Sosom Od Pečuraka",
+                "menu.steak.desc": "Ramstek, pirinač i sos od pečuraka.",
+                "menu.steak.price": "1.580 RSD",
+                "menu.chickenfilet.title": "Pileći File",
+                "menu.chickenfilet.desc": "Pileći file, pirinač i pečurke.",
+                "menu.chickenfilet.price": "730 RSD",
+                "menu.proteinpancakes.title": "Proteinske Palačinke",
+                "menu.proteinpancakes.desc": "Ovseno i kokosovo brašno, jaje, protein, čokolada, pomorandža i med.",
+                "menu.proteinpancakes.price": "640 RSD",
+                "menu.proteincake.title": "Proteinski Kolač",
+                "menu.proteincake.desc": "Kesten pire, malina, protein i čokolada.",
+                "menu.proteincake.price": "470 RSD",
+                "menu.veganbrownie.title": "Vegan Brownie",
+                "menu.veganbrownie.desc": "Tamna čokolada, kakao, veganski protein i preliv od maline.",
+                "menu.veganbrownie.price": "420 RSD",
+                "menu.tag.new": "Novo",
+                "menu.tag.vegan": "🌱 Vegansko",
+                "menu.tag.spicy": "🌶 Ljuto",
                 "menu.filter.shakes": "Proteinski šejkovi",
                 "overlay.thirdimage.title": "ISPROBAJTE UKUSE AZIJE",
                 "overlay.thirdimage.desc": "Isprobajte naše autentične dalekoistočne specijalitete",
                 "overlay.thirdimage.button": "Pogledaj jelovnik",
                 "overlay.firstimage.title": "UNIKATNO ISKUSTVO",
                 "overlay.firstimage.desc": "Svako jelo priča priču",
-                "menu.dumplings.vege.title": "Damplinzi Vege",
-                "menu.dumplings.vege.desc": "Kineski veganski damplinzi",
-                "menu.dumplings.vege.price": "540 RSD",
-                "menu.dumplings.pork.title": "Damplinzi Svinjski",
-                "menu.dumplings.pork.desc": "Kineski svinjski damplinzi",
-                "menu.dumplings.pork.price": "630 RSD",
-                "menu.dumplings.beef.title": "Damplinzi Juneći",
-                "menu.dumplings.beef.desc": "Kineski juneći damplinzi",
-                "menu.dumplings.beef.price": "700 RSD",
-                "menu.kungpao.title": "Kung Pao Kineska Piletina",
-                "menu.kungpao.desc": "Piletina, pirinač, praziluk, mladi luk, kikiriki",
-                "menu.kungpao.price": "920 RSD",
-                "menu.suanlatang.title": "Suan La Tang",
-                "menu.suanlatang.desc": "Tofu, šampinjoni, kupus, šargarepa i veganski damplinzi.",
-                "menu.suanlatang.price": "560 RSD",
-                "menu.guabao.title": "Gua Bao",
-                "menu.guabao.desc": "Zemičke kuvane na pari, cepkana junetina, hoisin sos, šargarepa, krastavac, mladi luk.",
-                "menu.guabao.price": "940 RSD",
-                "menu.bibimbap.title": "Bibimbap",
-                "menu.bibimbap.desc": "Pirinač, mlevena junetina, kupus, šampinjoni, šargarepa, krastavac, jaje, gochujang sos.",
-                "menu.bibimbap.price": "970 RSD",
-                "menu.kungpaotofu.title": "Kung Pao Tofu",
-                "menu.kungpaotofu.desc": "Tofu, pirinač, praziluk, mladi luk, kikiriki.",
-                "menu.kungpaotofu.price": "920 RSD",
-                "menu.veganbowl.title": "Hutong Tofu Salata",
-                "menu.veganbowl.desc": "Tofu, edamame, pirinač, grašak, krastavac, šargarepa i sos po izboru.",
-                "menu.veganbowl.price": "650 RSD",
-                "menu.veganbrownie.title": "Vegan Brauni",
-                "menu.veganbrownie.desc": "Tamna čokolada, kakao, veganski protein i preliv od maline.",
-                "menu.veganbrownie.price": "420 RSD",
-                "menu.tag.new": "Novo",
-                "menu.tag.vegan": "🌱 Vegansko",
-                "menu.tag.spicy": "🌶 Ljuto",
-                "menu.chaomian.title": "Chao Mian Junetina",
-                "menu.chaomian.desc": "Pšenične nudle, ramstek, paprika, mladi luk",
-                "menu.chaomian.price": "1,180 RSD",
-                "menu.bahnmi.title": "Bahn Mi Sendivič",
-                "menu.bahnmi.desc": "Hrskavi baget, svinjski pauflek, šargarepa, krastavac, korijander",
-                "menu.bahnmi.price": "810 RSD",
-                "menu.phobo1.title": "Pho Bo Vijetnamska Supa sa Junetinom",
-                "menu.phobo1.desc": "Cepkana junetina (pulled beef) Pirinčane nudle, crni luk, začinsko bilje, klice, korijander",
-                "menu.phobo1.price": "850 RSD",
-                "menu.phobo2.title": "Pho Bo Vijetnamska Supa sa Ramstekom",
-                "menu.phobo2.desc": "Ramstek (rumpsteak) Pirinčane nudle, crni luk, začinsko bilje, klice, korijander",
-                "menu.phobo2.price": "1,150 RSD",
-                "menu.padthai.vegan.title": "Pad Thai Tajlandske Nudle Veganski",
-                "menu.padthai.vegan.desc": "Pirinčane nudle, kikiriki, klice, mladi luk, tofu",
-                "menu.padthai.vegan.price": "840 RSD",
-                "menu.padthai.vegetarian.title": "Pad Thai Tajlandske Nudle Vegeterijanski",
-                "menu.padthai.vegetarian.desc": "Pirinčane nudle, kikiriki, klice, mladi luk, jaje, kozice",
-                "menu.padthai.vegetarian.price": "1,160 RSD",
-                "menu.padthai.chicken.title": "Pad Thai Tajlandske Nudle S Piletinom",
-                "menu.padthai.chicken.desc": "Pirinčane nudle, kikiriki, klice, mladi luk, piletina",
-                "menu.padthai.chicken.price": "970 RSD",
-                "menu.hutongburger.single.title": "Hutong Burger Single",
-                "menu.hutongburger.single.desc": "Junetina, bezglutenska lepinja, mocarela, ajzberg, crveni luk, senf",
-                "menu.hutongburger.single.price": "800 RSD",
-                "menu.hutongburger.double.title": "Hutong Burger Double",
-                "menu.hutongburger.double.desc": "Junetina, bezglutenska lepinja, mocarela, ajzberg, crveni luk, senf",
-                "menu.hutongburger.double.price": "1,120 RSD",
-                "menu.steak.title": "Ramstek Sa Sosom Od Pečurka I Batatom",
-                "menu.steak.desc": "Ramstek, batat, pečurke",
-                "menu.steak.price": "1,350 RSD",
-                "menu.chickenfilet.title": "Pileci File",
-                "menu.chickenfilet.desc": "Pileći file, pirinač, pečurke",
-                "menu.chickenfilet.price": "730 RSD",
-                "menu.proteinpancakes.title": "Proteinske Palačinke",
-                "menu.proteinpancakes.desc": "Ovseno i kokos brašno, jaje, protein, čokolada, pomorandža, med",
-                "menu.proteinpancakes.price": "640 RSD",
-                "menu.proteincake.title": "Proteinski Kolač",
-                "menu.proteincake.desc": "Kesten pire, malina, protein, čokolada",
-                "menu.proteincake.price": "470 RSD",
                 "menu.bananashake.title": "Banana Šejk",
                 "menu.bananashake.desc": "Banana, med, mleko, protein",
                 "menu.bananashake.price": "380 RSD",
@@ -3622,12 +3737,6 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "menu.forestshakes.title": "Šumsko Voće Šejk",
                 "menu.forestshakes.desc": "Banana, šumsko voće, med, mleko, protein",
                 "menu.forestshakes.price": "440 RSD",
-                "menu.edamame.title": "Edamame",
-                "menu.edamame.desc": "Hrskave sojine mahune",
-                "menu.edamame.price": "380 RSD",
-                "menu.paihuangguas.title": "Pai Huang Gua",
-                "menu.paihuangguas.desc": "Krastavac, soja sos, pirinčano sirće, beli luk",
-                "menu.paihuangguas.price": "350 RSD",
                 "about.title": "KO SMO MI",
                 "about.subtitle": "Naša priča, naša vizija",
                 "about.intro": "Hutong je nastao iz dugogodišnje strasti prema hrani i autentičnim ukusima Dalekog istoka.",
@@ -3693,9 +3802,9 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "contact.email.value": "hutong.cacak@gmail.com",
                 "contact.hours": "Radno Vreme",
                 "contact.hours.weekdays":"Pon - Pet",
-                "contact.hours.weekdays.value":"13:00 - 21:00",
+                "contact.hours.weekdays.value":"13:00 - 22:00",
                 "contact.hours.saturday":"Subota",
-                "contact.hours.saturday.value":"13:00 - 21:00",
+                "contact.hours.saturday.value":"13:00 - 22:00",
                 "contact.hours.sunday":"Nedelja",
                 "contact.hours.sunday.value":"Ne radimo",
                 "reservation.title": "Rezervacija",
@@ -3724,7 +3833,6 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
             },
             en: {
                 "title": "Hutong Restaurant Čačak | Authentic Far Eastern Cuisine",
-                "menu.description": "Hutong Restaurant - authentic Chinese, Japanese and Vietnamese cuisine in Čačak.",
                 "nav.home": "Home",
                 "nav.menu": "Menu",
                 "nav.about": "About Us",
@@ -3742,91 +3850,106 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "menu.title": "MENU",
                 "menu.subtitle": "Authentic Far Eastern cuisine",
                 "menu.filter.all": "All",
-                "menu.filter.asian": "Asian Food",
+                "menu.filter.picks": "Hutong Picks",
+                "menu.filter.wok": "Wok Dishes",
+                "menu.filter.hotbites": "Hot Bites",
                 "menu.filter.salads": "Salads",
-                "menu.filter.protein": "Protein Focus",
-                "menu.filter.desserts": "Desserts",
-                "menu.filter.shakes": "Protein Shakes",
-                "overlay.thirdimage.title": "AUTHENTIC ASIAN FLAVORS",
-                "overlay.thirdimage.desc": "Try our authentic Far Eastern specialties",
-                "overlay.thirdimage.button": "View Menu",
-                "overlay.firstimage.title": "AUTHENTIC EXPERIENCE",
-                "overlay.firstimage.desc": "Every dish tells a story",
+                "menu.filter.soups": "Meal Soups",
+                "menu.filter.chef": "Chef's Choice",
+                "menu.filter.desserts": "Desserts (Protein)",
                 "menu.dumplings.vege.title": "Veggie Dumplings",
-                "menu.dumplings.vege.desc": "Chinese Vegan Dumplings",
+                "menu.dumplings.vege.desc": "Chinese vegan dumplings with vegetables.",
                 "menu.dumplings.vege.price": "540 RSD",
+                "menu.dumplings.seafood.title": "Seafood Dumplings",
+                "menu.dumplings.seafood.desc": "Chinese dumplings with mackerel and shrimp.",
+                "menu.dumplings.seafood.price": "680 RSD",
                 "menu.dumplings.pork.title": "Pork Dumplings",
-                "menu.dumplings.pork.desc": "Chinese Pork Dumplings",
+                "menu.dumplings.pork.desc": "Chinese dumplings with pork.",
                 "menu.dumplings.pork.price": "630 RSD",
                 "menu.dumplings.beef.title": "Beef Dumplings",
-                "menu.dumplings.beef.desc": "Chinese Beef Dumplings",
+                "menu.dumplings.beef.desc": "Chinese dumplings with beef.",
                 "menu.dumplings.beef.price": "700 RSD",
-                "menu.kungpao.title": "Kung Pao Chicken",
-                "menu.kungpao.desc": "Chicken, rice, leek, spring onion, peanuts",
+                "menu.kungpao.title": "Kung Pao Chinese Chicken",
+                "menu.kungpao.desc": "Chicken, rice, leek, spring onion, peanuts.",
                 "menu.kungpao.price": "920 RSD",
-                "menu.suanlatang.title": "Suan La Tang",
-                "menu.suanlatang.desc": "Tofu, mushrooms, cabbage, carrot and vegan dumplings.",
-                "menu.suanlatang.price": "560 RSD",
-                "menu.guabao.title": "Gua Bao",
-                "menu.guabao.desc": "Steamed buns, pulled beef, hoisin sauce, carrot, cucumber, spring onion.",
-                "menu.guabao.price": "940 RSD",
-                "menu.bibimbap.title": "Bibimbap",
-                "menu.bibimbap.desc": "Rice, minced beef, cabbage, mushrooms, carrot, cucumber, egg, gochujang sauce.",
-                "menu.bibimbap.price": "970 RSD",
                 "menu.kungpaotofu.title": "Kung Pao Tofu",
                 "menu.kungpaotofu.desc": "Tofu, rice, leek, spring onion, peanuts.",
                 "menu.kungpaotofu.price": "920 RSD",
+                "menu.chaomian.title": "Chao Mian – Chinese Fried Noodles",
+                "menu.chaomian.desc": "Wheat noodles, rump steak, bell pepper, spring onion.",
+                "menu.chaomian.price": "1.180 RSD",
+                "menu.chaofan.pork.title": "Chao Fan – Pork",
+                "menu.chaofan.pork.desc": "Chinese fried rice, egg, peas, carrot, spring onion and bacon.",
+                "menu.chaofan.pork.price": "640 RSD",
+                "menu.chaofan.veg.title": "Chao Fan – Vegetarian",
+                "menu.chaofan.veg.desc": "Chinese fried rice, egg, peas, carrot, spring onion and mushrooms.",
+                "menu.chaofan.veg.price": "640 RSD",
+                "menu.padthai.chicken.title": "Pad Thai – Chicken",
+                "menu.padthai.chicken.desc": "Rice noodles, chicken, peanuts, bean sprouts, spring onion.",
+                "menu.padthai.chicken.price": "970 RSD",
+                "menu.padthai.vegan.title": "Pad Thai – Vegan",
+                "menu.padthai.vegan.desc": "Rice noodles, tofu, peanuts, bean sprouts, spring onion.",
+                "menu.padthai.vegan.price": "840 RSD",
+                "menu.padthai.vegetarian.title": "Pad Thai – Vegetarian",
+                "menu.padthai.vegetarian.desc": "Rice noodles, shrimp, egg, peanuts, bean sprouts, spring onion.",
+                "menu.padthai.vegetarian.price": "1.160 RSD",
+                "menu.bibimbap.title": "Bibimbap – Korean Rice Bowl",
+                "menu.bibimbap.desc": "Rice, minced beef, cabbage, mushrooms, carrot, cucumber, egg, gochujang sauce.",
+                "menu.bibimbap.price": "970 RSD",
+                "menu.guabao.pork.title": "Gua Bao – Pork Belly",
+                "menu.guabao.pork.desc": "Steamed buns, marinated pork belly, carrot, cucumber, spring onion.",
+                "menu.guabao.pork.price": "940 RSD",
+                "menu.guabao.title": "Gua Bao – Pulled Beef",
+                "menu.guabao.desc": "Steamed buns, pulled beef, hoisin sauce, carrot, cucumber, spring onion.",
+                "menu.guabao.price": "940 RSD",
+                "menu.mayak.title": "Korean Mayak Eggs",
+                "menu.mayak.desc": "Marinated eggs, rice, sesame and hot pepper.",
+                "menu.mayak.price": "390 RSD",
+                "menu.hunan.title": "Hunan Pork",
+                "menu.hunan.desc": "Pork belly, rice, bell pepper, garlic, chili and Lao Gan Ma.",
+                "menu.hunan.price": "480 RSD",
+                "menu.edamame.title": "Edamame",
+                "menu.edamame.desc": "Soybean pods with soy sauce and sesame oil.",
+                "menu.edamame.price": "380 RSD",
+                "menu.paihuangguas.title": "Pai Huang Gua",
+                "menu.paihuangguas.desc": "Chinese cucumber salad with soy sauce, rice vinegar, garlic, sesame and chili oil.",
+                "menu.paihuangguas.price": "350 RSD",
+                "menu.phobo1.title": "Pho Bo – Pulled Beef",
+                "menu.phobo1.desc": "Vietnamese soup with pulled beef, wheat noodles, red and spring onion, bean sprouts, hoisin and sriracha.",
+                "menu.phobo1.price": "850 RSD",
+                "menu.phobo2.title": "Pho Bo – Rump Steak",
+                "menu.phobo2.desc": "Vietnamese soup with thinly sliced rump steak, wheat noodles, red and spring onion, bean sprouts, hoisin and sriracha.",
+                "menu.phobo2.price": "1.150 RSD",
+                "menu.suanlatang.title": "Suan La Tang – Chinese Hot and Sour Soup",
+                "menu.suanlatang.desc": "Tofu, mushrooms, cabbage, carrot and vegan dumplings.",
+                "menu.suanlatang.price": "560 RSD",
                 "menu.veganbowl.title": "Hutong Tofu Salad",
                 "menu.veganbowl.desc": "Tofu, edamame, rice, peas, cucumber, carrot and a sauce of your choice.",
                 "menu.veganbowl.price": "650 RSD",
+                "menu.steak.title": "Rump Steak with Mushroom Sauce",
+                "menu.steak.desc": "Rump steak, rice and mushroom sauce.",
+                "menu.steak.price": "1.580 RSD",
+                "menu.chickenfilet.title": "Chicken Fillet",
+                "menu.chickenfilet.desc": "Chicken fillet, rice and mushrooms.",
+                "menu.chickenfilet.price": "730 RSD",
+                "menu.proteinpancakes.title": "Protein Pancakes",
+                "menu.proteinpancakes.desc": "Oat and coconut flour, egg, protein, chocolate, orange and honey.",
+                "menu.proteinpancakes.price": "640 RSD",
+                "menu.proteincake.title": "Protein Cake",
+                "menu.proteincake.desc": "Chestnut purée, raspberry, protein and chocolate.",
+                "menu.proteincake.price": "470 RSD",
                 "menu.veganbrownie.title": "Vegan Brownie",
                 "menu.veganbrownie.desc": "Dark chocolate, cocoa, vegan protein and raspberry sauce.",
                 "menu.veganbrownie.price": "420 RSD",
                 "menu.tag.new": "New",
                 "menu.tag.vegan": "🌱 Vegan",
                 "menu.tag.spicy": "🌶 Spicy",
-                "menu.chaomian.title": "Chao Mian Beef",
-                "menu.chaomian.desc": "Wheat noodles, rumpsteak, bell pepper, spring onion",
-                "menu.chaomian.price": "1,180 RSD",
-                "menu.bahnmi.title": "Bahn Mi Sandwich",
-                "menu.bahnmi.desc": "Crispy baguette, pork belly, carrot, cucumber, coriander",
-                "menu.bahnmi.price": "810 RSD",
-                "menu.phobo1.title": "Pho Bo Vietnamese Soup",
-                "menu.phobo1.desc": "Shredded beef (pulled beef) Rice noodles, onion, herbs, bean sprouts, coriander",
-                "menu.phobo1.price": "850 RSD",
-                "menu.phobo2.title": "Pho Bo Vietnamese Soup",
-                "menu.phobo2.desc": "Rumpsteak Rice noodles, onion, herbs, bean sprouts, coriander",
-                "menu.phobo2.price": "1,150 RSD",
-                "menu.padthai.vegan.title": "Vegan Pad Thai Noodles",
-                "menu.padthai.vegan.desc": "Rice noodles, peanuts, bean sprouts, spring onion, tofu",
-                "menu.padthai.vegan.price": "840 RSD",
-                "menu.padthai.vegetarian.title": "Vegetarian Pad Thai Noodles",
-                "menu.padthai.vegetarian.desc": "Rice noodles, peanuts, bean sprouts, spring onion, egg, shrimps",
-                "menu.padthai.vegetarian.price": "1,160 RSD",
-                "menu.padthai.chicken.title": "Pad Thai Noodles with Chicken",
-                "menu.padthai.chicken.desc": "Rice noodles, peanuts, bean sprouts, spring onion, chicken",
-                "menu.padthai.chicken.price": "970 RSD",
-                "menu.hutongburger.single.title": "Hutong Burger Single",
-                "menu.hutongburger.single.desc": "Beef, gluten-free bun, mozzarella, iceberg lettuce, red onion, mustard",
-                "menu.hutongburger.single.price": "800 RSD",
-                "menu.hutongburger.double.title": "Hutong Burger Double",
-                "menu.hutongburger.double.desc": "Beef, gluten-free bun, mozzarella, iceberg lettuce, red onion, mustard",
-                "menu.hutongburger.double.price": "1,120 RSD",
-                "menu.steak.title": "Steak with Mushroom and Sweet Potato Sauce",
-                "menu.steak.desc": "Beef steak, sweet potato, mushrooms",
-                "menu.steak.price": "1,350 RSD",
-                "menu.chickenfilet.title": "Chicken Fillet",
-                "menu.chickenfilet.desc": "Chicken fillet, rice, mushrooms",
-                "menu.chickenfilet.price": "730 RSD",
-                "menu.proteinpancakes.title": "Protein Pancakes",
-                "menu.proteinpancakes.desc": "Oat & coconut flour, egg, protein, chocolate, orange, honey",
-                "menu.proteinpancakes.price": "640 RSD",
-                "menu.proteincake.title": "Protein Cake",
-                "menu.proteincake.desc": "Chestnut puree, raspberry, protein, chocolate",
-                "menu.proteincake.price": "470 RSD",
-                "menu.proteintiramisu.title": "Protein Tiramisu",
-                "menu.proteintiramisu.desc": "Mascarpone, protein, coffee, cocoa",
-                "menu.proteintiramisu.price": "590 RSD",
+                "menu.filter.shakes": "Protein Shakes",
+                "overlay.thirdimage.title": "AUTHENTIC ASIAN FLAVORS",
+                "overlay.thirdimage.desc": "Try our authentic Far Eastern specialties",
+                "overlay.thirdimage.button": "View Menu",
+                "overlay.firstimage.title": "AUTHENTIC EXPERIENCE",
+                "overlay.firstimage.desc": "Every dish tells a story",
                 "menu.bananashake.title": "Banana Shake",
                 "menu.bananashake.desc": "Banana, honey, milk, protein",
                 "menu.bananashake.price": "380 RSD",
@@ -3839,12 +3962,6 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "menu.chocolateshake.title": "Chocolate Shake",
                 "menu.chocolateshake.desc": "Cocoa, banana, honey, milk, protein",
                 "menu.chocolateshake.price": "420 RSD",
-                "menu.edamame.title": "Edamame",
-                "menu.edamame.desc": "Crispy soybeans",
-                "menu.edamame.price": "380 RSD",
-                "menu.paihuangguas.title": "Pai Huang Gua",
-                "menu.paihuangguas.desc": "Cucumber, soy sauce, rice vinegar, garlic",
-                "menu.paihuangguas.price": "350 RSD",
                 "about.title": "ABOUT US",
                 "about.subtitle": "Our story, our vision",
                 "about.intro": "Hutong was born out of a long-standing passion for food and the authentic flavors of the Far East.",
@@ -3910,9 +4027,9 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 "contact.email.value": "hutong.cacak@gmail.com",
                 "contact.hours": "Opening Hours",
                 "contact.hours.weekdays":"Mon - Fri",
-                "contact.hours.weekdays.value":"13:00 - 21:00",
+                "contact.hours.weekdays.value":"13:00 - 22:00",
                 "contact.hours.saturday":"Saturday",
-                "contact.hours.saturday.value":"13:00 - 21:00",
+                "contact.hours.saturday.value":"13:00 - 22:00",
                 "contact.hours.sunday":"Sunday",
                 "contact.hours.sunday.value":"Closed",
                 "reservation.title": "Reservation",
@@ -3945,6 +4062,41 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
         let currentPage = 'pocetna';
         let inShowPage = false;
 
+        // Otvoreno / Zatvoreno (Pon-Sub 13-22, nedelja ne radimo), po vremenu u Srbiji
+        function updateOpenStatus() {
+            const els = document.querySelectorAll('[data-open-status]');
+            if (!els.length) return;
+            let day, mins;
+            try {
+                const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+                const get = t => (parts.find(p => p.type === t) || {}).value;
+                day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+                mins = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+            } catch (e) {
+                const d = new Date(); day = d.getDay(); mins = d.getHours() * 60 + d.getMinutes();
+            }
+            const OPEN = 13 * 60, CLOSE = 22 * 60;
+            const workDay = d => d >= 1 && d <= 6;
+            const en = currentLang === 'en';
+            let open = false, text;
+            if (workDay(day) && mins >= OPEN && mins < CLOSE) {
+                open = true;
+                text = en ? 'Open now · until 22:00' : 'Otvoreno · do 22h';
+            } else if (workDay(day) && mins < OPEN) {
+                text = en ? 'Closed · opens today at 13:00' : 'Zatvoreno · otvaramo danas u 13h';
+            } else if (workDay((day + 1) % 7)) {
+                text = en ? 'Closed · opens tomorrow at 13:00' : 'Zatvoreno · otvaramo sutra u 13h';
+            } else {
+                text = en ? 'Closed · opens Monday at 13:00' : 'Zatvoreno · otvaramo u ponedeljak u 13h';
+            }
+            els.forEach(el => {
+                el.textContent = text;
+                el.classList.toggle('is-open', open);
+                el.classList.toggle('is-closed', !open);
+            });
+        }
+        setInterval(updateOpenStatus, 60000);
+
         function showPage(pageId, event) {
             if (event && event.preventDefault) event.preventDefault();
             if (inShowPage) return;
@@ -3974,6 +4126,9 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
             if (window.location.hash !== `#${pageId}`) {
                 history.pushState(null, null, `#${pageId}`);
             }
+
+            const bar = document.querySelector('.page-progress') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'page-progress' }));
+            bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
 
             closeMobileMenu();
 
@@ -4037,6 +4192,7 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
 
             const elements = document.querySelectorAll('[data-i18n]');
             
+            setTimeout(updateOpenStatus, 0);
             elements.forEach(element => {
                 // Bilingual paragraphs (.sr-text/.en-text) are switched by CSS; rewriting them would drop their line breaks
                 if (element.classList.contains('sr-text') || element.classList.contains('en-text')) return;
