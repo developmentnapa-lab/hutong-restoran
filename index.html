@@ -154,7 +154,7 @@
             padding: 4rem 0 3rem;
             position: relative;
             display: none;
-            animation: pageIn 0.55s cubic-bezier(.2,.7,.2,1);
+            animation: pageIn 0.35s cubic-bezier(.2,.7,.2,1);
         }
 
         .section.active {
@@ -198,8 +198,8 @@
 
         .fade-in {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateY(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .fade-in.visible {
@@ -209,8 +209,8 @@
 
         .slide-in-left {
             opacity: 0;
-            transform: translateX(-30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateX(-12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .slide-in-left.visible {
@@ -221,8 +221,8 @@
         /* simple scale-in animation for pop/zoom effects */
         .scale-in {
             opacity: 0;
-            transform: scale(0.8);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: scale(0.96);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .scale-in.visible {
@@ -283,8 +283,8 @@
 
         .slide-in-right {
             opacity: 0;
-            transform: translateX(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+            transform: translateX(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .slide-in-right.visible {
@@ -2350,8 +2350,8 @@
         }
         /* Prelaz izmedju stranica */
         @keyframes pageIn {
-            from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
-            to { opacity: 1; transform: none; filter: none; }
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
         }
         .page-progress {
             position: fixed;
@@ -4327,9 +4327,6 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
         }
 
         function initializeAnimations() {
-            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
-                el.classList.remove('visible');
-            });
 
             document.querySelectorAll('img').forEach(img => {
                 if (!img.hasAttribute('loading') && !img.hasAttribute('fetchpriority')) {
@@ -4340,7 +4337,8 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                 }
             });
 
-            document.querySelectorAll('section, .menu-item, .team-member, .about-card, .meaning-point, .contact-info, .contact-form, .faq-question, .nav-link, .btn, .menu-category, .gallery-overlay').forEach(el => {
+            document.querySelectorAll('.menu-item, .team-member, .about-card, .meaning-point, .contact-info, .contact-form, .faq-question, .menu-category, .gallery-overlay').forEach(el => {
+                if (el.classList.contains('visible')) return;
                 el.classList.add('fade-in');
                 el.style.willChange = 'opacity, transform';
             });
@@ -4353,14 +4351,14 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
                             initializeAnimations._observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.1 });
+                }, { threshold: 0, rootMargin: '0px 0px 60px 0px' });
             }
             const observer = initializeAnimations._observer;
-            setTimeout(() => {
-                document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.fade-in:not(.visible), .slide-in-left:not(.visible), .slide-in-right:not(.visible), .scale-in:not(.visible)').forEach(el => {
                     observer.observe(el);
                 });
-            }, 100);
+            });
         }
 
         function initializeSlideshow() {
