@@ -2320,6 +2320,8 @@
             transition: transform 0.9s ease;
         }
 
+        .menu-grid .menu-item.fade-in { transition: opacity 0.4s ease, transform 0.4s ease; }
+
         .menu-item.menu-pop {
             animation: menuPop 0.5s cubic-bezier(.2,.7,.3,1) backwards;
         }
@@ -2661,7 +2663,7 @@
 
                     <div class="menu-item fade-in" data-category="wok">
                         <div class="menu-item-img">
-                            <img src="./img/menu-placeholder.webp" alt="Chao Fan – Vegetarijanski" loading="lazy" decoding="async">
+                            <img src="./img/menu-chaofan.webp" alt="Chao Fan – Vegetarijanski" loading="lazy" decoding="async">
                         </div>
                         <div class="menu-item-details">
                             <div class="menu-item-header">
@@ -4096,6 +4098,31 @@ Hutong je rezultat tog puta i želje da se u Čačak donese deo stvarne Azije, s
             });
         }
         setInterval(updateOpenStatus, 60000);
+
+        // Slike jelovnika i ostalih stranica se skidaju u pozadini odmah posle ucitavanja pocetne,
+        // da budu spremne kad gost otvori Jelovnik (inace krecu tek pri skrolovanju)
+        function warmImages() {
+            const c = navigator.connection;
+            if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+            const imgs = [...document.querySelectorAll('img[loading="lazy"]')];
+            const queue = imgs.map(img => img.getAttribute('src')).filter(Boolean);
+            let active = 0;
+            const next = () => {
+                while (active < 4 && queue.length) {
+                    const pre = new Image();
+                    active++;
+                    pre.decoding = 'async';
+                    pre.onload = pre.onerror = () => { active--; next(); };
+                    pre.src = queue.shift();
+                }
+            };
+            next();
+            // kad se slike vec skinu, prikazi ih odmah (bez cekanja na skrolovanje)
+            imgs.forEach(img => img.loading = 'eager');
+        }
+        window.addEventListener('load', () => {
+            (window.requestIdleCallback || (cb => setTimeout(cb, 800)))(warmImages, { timeout: 2000 });
+        }, { once: true });
 
         function showPage(pageId, event) {
             if (event && event.preventDefault) event.preventDefault();
